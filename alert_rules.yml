@@ -1,0 +1,42 @@
+groups:
+  - name: application_alerts
+    rules:
+      - alert: PendingAlertTest
+        expr: rate(http_requests_total{status_code="500"}[1m]) > 0
+        for: 10s
+        labels:
+          severity: warning
+          service: monitoring-app
+        annotations:
+          summary: "Pending alert test"
+          description: "This alert will be in PENDING state for 2 minutes"
+
+      - alert: FiringAlertTest
+        expr: app_active_users > 100
+        for: 0s
+        labels:
+          severity: critical
+          service: monitoring-app
+        annotations:
+          summary: "Firing alert test"
+          description: "This alert shows FIRING state"
+
+      - alert: ResolvedAlertTest
+        expr: app_active_users < 5
+        for: 10s
+        labels:
+          severity: info
+          service: monitoring-app
+        annotations:
+          summary: "Resolved alert test"
+          description: "This alert shows RESOLVED state"
+
+      - alert: NormalAlertTest
+        expr: up{job="monitoring-app"} == 1
+        for: 0s
+        labels:
+          severity: info
+          service: monitoring-app
+        annotations:
+          summary: "Normal state test"
+          description: "Service is running normally"
